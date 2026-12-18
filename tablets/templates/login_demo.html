@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="csrf-token" content="{{ session.get('_csrf', '') }}">
+  <title>Sign in · MediStock</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+  <style>
+    .login-demo-bg{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 15% 10%,#dff3ef 0,transparent 42%),linear-gradient(135deg,#f4f8f8,#eef3f5)}
+    .login-demo{width:min(420px,100%);padding:36px;background:#fff;border:1px solid #e5ecee;border-radius:16px;box-shadow:0 24px 70px #17394414}
+    .login-demo .login-brand{margin-bottom:28px}.login-demo h1{font:800 26px Manrope,sans-serif;letter-spacing:-.7px;color:#1c3540;margin:0 0 7px}.login-demo .intro{color:#7b8c94;font-size:13px;line-height:1.6;margin:0 0 24px}
+    .login-demo label{display:block;font-size:12px;font-weight:600;color:#405760;margin:16px 0}.login-demo input[type=email],.login-demo input[type=password],.login-demo input[type=text]{display:block;width:100%;border:1px solid #dfe6e8;border-radius:7px;padding:12px;margin-top:7px;font-size:13px;background:#fff}.login-demo input:focus{border-color:#138d83;outline:3px solid #138d8325}
+    .login-demo .form-options{display:flex;align-items:center;justify-content:space-between;margin:2px 0 18px;font-size:11px;color:#647880}.login-demo .remember{display:flex;align-items:center;gap:7px;margin:0;font-weight:400}.login-demo .remember input{accent-color:#138d83}.login-demo a{color:#138d83;text-decoration:none;font-weight:600}.login-demo .btn{height:43px;font-size:13px;border-radius:7px}.login-demo .demo-note{margin:17px 0 0;padding:11px 12px;background:#fff8e9;border:1px solid #f2e5c9;border-radius:7px;color:#775b2b;font-size:11px;line-height:1.5}.login-demo .demo-message{min-height:18px;margin-top:12px;color:#a15d27;font-size:12px}.login-demo .footnote{text-align:center;margin-top:25px;color:#9aa7ac;font-size:10px}
+    @media(max-width:480px){.login-demo{padding:26px 22px}.login-demo-bg{padding:16px}}
+  </style>
+</head>
+<body class="login-demo-bg">
+  <main class="login-demo">
+    <div class="login-brand"><span class="brand-mark">✚</span><span class="brand-name">Medi<span>Stock</span></span></div>
+    <h1>Welcome back</h1>
+    <p class="intro">Sign in to manage your pharmacy inventory and keep your team in sync.</p>
+    <form id="demoLoginForm">
+      <label for="email">Email address
+        <input id="email" name="email" type="email" autocomplete="username" placeholder="you@example.com" required>
+      </label>
+      <label for="password">Password
+        <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+      </label>
+      <div class="form-options">
+        <label class="remember"><input type="checkbox" name="remember"> Remember me</label>
+        <a href="#" id="forgotPassword">Forgot password?</a>
+      </div>
+      <button class="btn primary" type="submit">Sign in <span aria-hidden="true">→</span></button>
+      <div class="demo-message" id="demoMessage" role="status" aria-live="polite"></div>
+    </form>
+    <div class="demo-note"><b>UI demo:</b> this form is not connected to authentication yet. No credentials are sent or saved.</div>
+    <div class="footnote">Secure inventory workspace · MediStock</div>
+  </main>
+  <script>
+    // API integration point: replace this demo handler with a POST to /api/session
+    // when authentication is ready. This demo does not transmit or save credentials.
+    document.querySelector('#demoLoginForm').addEventListener('submit', event => {
+      event.preventDefault();
+      document.querySelector('#demoMessage').textContent = 'Demo sign-in only — API is not connected.';
+      event.currentTarget.reset();
+      setTimeout(() => location.assign('/'), 700);
+    });
+    document.querySelector('#forgotPassword').addEventListener('click', event => {
+      event.preventDefault();
+      document.querySelector('#demoMessage').textContent = 'Password recovery will be available after the API is connected.';
+    });
+  </script>
+</body>
+</html>
